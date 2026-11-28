@@ -1,0 +1,9 @@
+# Nicht hochladen: Lösungen, Werkzeuge, Altbestand, Graph
+faelle-quelle
+tools
+html-2025
+graphify-out
+.claude
+.env*
+docker-compose.yaml
+*.md

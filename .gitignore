@@ -1,0 +1,12 @@
+# Abhängigkeiten und lokale Dateien
+node_modules
+.vercel
+.env*
+.DS_Store
+graphify-out
+
+# Geheim bzw. privat – das Repository ist öffentlich!
+faelle-quelle
+KONZEPT-2026.md
+html-2025
+html/README.txt

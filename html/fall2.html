@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="de">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1228" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f6efe4" media="(prefers-color-scheme: light)" />
+  <title>Fall 2</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&family=Special+Elite&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="case-page" data-case="fall2">
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <main class="container">
+    <header class="case-hero">
+      <a class="back-link" id="backLink" href="index.html">← Zum Adventskalender</a>
+      <p class="eyebrow" id="caseEyebrow"></p>
+      <h1 id="caseTitle"></h1>
+      <p class="case-teaser" id="caseTeaser"></p>
+
+      <div class="case-status">
+        <nav class="day-chips" id="dayChips" aria-label="Tage"></nav>
+        <div class="codeword" id="codeword" aria-label="Spurenbuchstaben"></div>
+        <p id="progressLabel" class="progress-label"></p>
+        <p id="nextOpen" class="next-open"></p>
+      </div>
+    </header>
+
+    <section id="calendar" class="grid case-grid" aria-label="Akten"></section>
+
+    <footer class="case-footer">
+      <small>Dokumente und Nebenfiguren sind nachgestellt. Die Kerngeschichte ist wahr.</small>
+      <button class="link-btn" id="resetBtn" type="button">Fortschritt zurücksetzen</button>
+    </footer>
+  </main>
+
+  <nav class="action-bar" aria-label="Ermittlung">
+    <button id="prologBtn" type="button"><span aria-hidden="true">📖</span>Prolog</button>
+    <button id="fileBtn" type="button" class="primary"><span aria-hidden="true">🗂️</span>Fallakte</button>
+    <button id="notesBtn" type="button"><span aria-hidden="true">✏️</span>Notizen</button>
+    <button id="helpBtn" type="button"><span aria-hidden="true">❔</span>Hilfe</button>
+  </nav>
+
+  <div id="modal" class="modal sheet" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalDay">
+    <div class="modal-inner">
+      <header class="sheet-head">
+        <span class="sheet-label" id="modalDay"></span>
+        <button id="closeBtn" class="close" type="button" aria-label="Schließen">✕</button>
+      </header>
+      <div id="modalContent" class="sheet-body"></div>
+      <footer class="sheet-foot" id="sheetFoot"></footer>
+    </div>
+  </div>
+
+  <script src="snow.js"></script>
+  <script src="cases/fall2.js"></script>
+  <script src="case.js"></script>
+</body>
+
+</html>

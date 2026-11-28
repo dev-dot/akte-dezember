@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "advent", "runtimeExecutable": "python3", "runtimeArgs": ["-m", "http.server", "8099", "-d", "html"], "port": 8099 },
+    { "name": "mail-review", "runtimeExecutable": "zsh", "runtimeArgs": ["-c", "cd /Users/antonrichter/Dev/mail-organizer && exec python3 -u -m mailorg review --no-open"], "port": 8765, "url": "http://127.0.0.1:8765" }
+  ]
+}
