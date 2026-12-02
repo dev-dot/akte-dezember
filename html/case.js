@@ -301,6 +301,7 @@ function showDay(d) {
     h.id = 'modalTitle';
     b.appendChild(h);
     if (d.story) b.appendChild(renderStory(d.story));
+    if (d.note) b.appendChild(el('p', 'day-note', `📌 ${d.note}`));
     b.appendChild(renderEvidence(d.evidence));
 
     const box = el('section', 'task');
@@ -574,13 +575,33 @@ function renderReveal(box, r, animate) {
   box.appendChild(s);
   box.appendChild(el('div', 'solved-head', r.title));
   box.appendChild(renderStory(r.text, 'story reveal'));
-  if (r.voucher) {
-    const v = el('div', 'voucher');
-    v.appendChild(el('div', 'voucher-tag', '🎟️ Gutschein'));
-    v.appendChild(el('h3', null, r.voucher.title));
-    v.appendChild(el('p', null, r.voucher.text));
-    if (r.voucher.calendar) v.appendChild(renderCalendarAdd(r.voucher));
-    box.appendChild(v);
+  if (C.voucherPatch) {
+    patchedVoucher(r).then((v) => appendVoucher(box, v || r.voucher));
+  } else {
+    appendVoucher(box, r.voucher);
+  }
+}
+
+function appendVoucher(box, voucher) {
+  if (!voucher) return;
+  const v = el('div', 'voucher');
+  v.appendChild(el('div', 'voucher-tag', '🎟️ Gutschein'));
+  v.appendChild(el('h3', null, voucher.title));
+  v.appendChild(el('p', null, voucher.text));
+  if (voucher.calendar) v.appendChild(renderCalendarAdd(voucher));
+  box.appendChild(v);
+}
+
+// Nachträglich geänderter Gutschein (cases/<fall>-extra.js): Schlüssel ist der Auflösungstext des Finales,
+// also erst nach der richtigen Antwort lesbar. Siehe tools/voucher-patch.mjs.
+async function patchedVoucher(r) {
+  try {
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(r.text));
+    const key = await crypto.subtle.importKey('raw', digest, 'AES-GCM', false, ['decrypt']);
+    const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(C.voucherPatch.iv) }, key, unb64(C.voucherPatch.ct));
+    return JSON.parse(new TextDecoder().decode(plain));
+  } catch {
+    return null;
   }
 }
 
