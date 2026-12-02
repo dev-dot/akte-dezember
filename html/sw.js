@@ -1,6 +1,6 @@
 // Offline-Speicher für den Adventskalender.
 // Bei jeder inhaltlichen Änderung VERSION hochzählen, damit Handys die neue Fassung laden.
-const VERSION = 'advent-2026-v22';
+const VERSION = 'advent-2026-v25';
 
 const PRECACHE = [
   './',
@@ -14,6 +14,7 @@ const PRECACHE = [
   'cases/testfall.js',
   'fall1.html',
   'cases/fall1.js',
+  'cases/fall1-extra.js',
   'fall2.html',
   'cases/fall2.js',
   'fall3.html',

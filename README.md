@@ -23,6 +23,7 @@ Push-Mitteilungen funktionieren lokal nicht. Dafür ist die Vercel-Version nöti
 ## Fälle bauen
 - Die Quelldateien mit Klartext-Lösungen liegen in `faelle-quelle/`. **Nicht veröffentlichen**, das ist der Ordner für die Testperson.
 - `node tools/build-case.mjs faelle-quelle/<fall>.mjs` erzeugt daraus `html/cases/<fall>.js`. Dort sind die Lösungen nur verschlüsselt enthalten und lassen sich erst mit der richtigen Antwort lesen.
+- Nachträgliche Änderungen ohne Neubau stehen in `html/cases/<fall>-extra.js` (z. B. ein Hinweis unter einem Tag oder ein neuer Gutschein). Einen neuen Gutschein verschlüsselt `node tools/voucher-patch.mjs <fall> "<Finalantwort>" <gutschein.json>`. Die `gutschein.json` in `faelle-quelle/` ablegen, nicht veröffentlichen.
 
 ## Veröffentlichen mit GitHub Pages (gewählter Weg)
 Bei jedem `git push` auf `main` veröffentlicht der Workflow `.github/workflows/pages.yml` den Ordner `html/` automatisch.
