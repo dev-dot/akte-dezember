@@ -114,7 +114,23 @@ function renderHeader() {
     : solvedCount === C.days.length
       ? 'Alle Spuren gelöst – schließt den Fall in der Fallakte ab'
       : `${solvedCount} von ${C.days.length} Spuren gelöst`;
+  let slot = $('finaleSlot');
+  if (!slot) {
+    slot = el('div', 'finale-slot');
+    slot.id = 'finaleSlot';
+    $('progressLabel').after(slot);
+  }
+  slot.innerHTML = '';
+  const cta = finaleButton(true);
+  if (cta) slot.appendChild(cta);
   renderNextOpen();
+}
+
+// Knopf zum Fallabschluss: sobald alle Spuren gelöst sind; danach führt er zu Auflösung und Gutschein.
+function finaleButton(afterSolved = false) {
+  if (Object.keys(state.solved).length !== C.days.length) return null;
+  if (!state.finale) return button('btn finale-cta', '🗂️ Alle Spuren gesammelt – Fall abschließen', showFile);
+  return afterSolved ? button('btn finale-cta', '🎟️ Auflösung und Gutschein ansehen', showFile) : null;
 }
 
 function renderNextOpen() {
@@ -309,6 +325,8 @@ function showDay(d) {
     if (state.solved[d.day]) {
       renderSolution(box, state.solved[d.day], false);
       box.prepend(el('p', 'task-q', d.task.question));
+      const cta = finaleButton();
+      if (cta) box.appendChild(cta);
       return;
     }
     renderTask(d, box);
@@ -344,9 +362,8 @@ function renderTask(d, box) {
       buzz([30, 40, 30]);
       renderHeader();
       markSolved(d.day);
-      if (Object.keys(state.solved).length === C.days.length && !state.finale) {
-        box.appendChild(button('btn finale-cta', '🗂️ Alle Spuren gesammelt – Fall abschließen', showFile));
-      }
+      const cta = finaleButton();
+      if (cta) box.appendChild(cta);
     } else {
       msg.textContent = 'Leider nicht. Schaut euch das Beweisstück nochmal genau an.';
       msg.className = 'task-msg wrong';

@@ -1096,6 +1096,15 @@ footer {
   }
 }
 
+/* Abschluss-Knopf auf der Fallseite */
+.finale-slot:empty {
+  display: none
+}
+
+.finale-slot {
+  margin: 10px 0 4px
+}
+
 /* Hinweis unter dem Erzähltext eines Tages */
 .day-note {
   margin: 0 0 18px;
